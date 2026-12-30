@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 - Kavita Didi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b, #090d16 68%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      touch-action: manipulation;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #facc15, #f472b6, #60a5fa);
+      width: 8.33%;
+      transition: width 0.45s ease;
+      z-index: 30;
+    }
+
+    .step-badge {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.72);
+      background: rgba(255,255,255,0.08);
+      padding: 5px 11px;
+      border-radius: 999px;
+      z-index: 30;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 5;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 32px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.15);
+      color: #fde047;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: 25px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    h2 { font-size: 24px; font-weight: 800; color: #fde047; margin-bottom: 8px; }
+    .sub { color: #cbd5e1; font-size: 15px; line-height: 1.55; }
+    .to-name { font-size: 26px; font-weight: 800; color: #f8fafc; margin: 10px 0 6px; }
+
+    .btn {
+      margin-top: 20px;
+      border: none;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(245, 158, 11, 0.45); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-ghost {
+      margin-top: 10px;
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Step 2: iPhone Hello Style */
+    .hello-text {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(42px, 11vw, 62px);
+      line-height: 1.22;
+      background: linear-gradient(90deg, #fff, #fde047, #f472b6, #60a5fa, #fff);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: helloReveal 1.6s ease forwards, shimmer 3.5s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.35));
+    }
+    @keyframes helloReveal {
+      0% { opacity: 0; letter-spacing: 0.12em; transform: scale(0.86); filter: blur(6px); }
+      100% { opacity: 1; letter-spacing: 0; transform: scale(1); filter: blur(0); }
+    }
+    @keyframes shimmer { to { background-position: 220% center; } }
+
+    /* Step 3: Year Swap */
+    .year-swap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0;
+      font-size: 34px;
+      font-weight: 800;
+    }
+    .year-old { color: #64748b; text-decoration: line-through; }
+    .year-arrow { color: #facc15; }
+    .year-new { color: #fde047; text-shadow: 0 0 18px rgba(253, 224, 71, 0.5); }
+
+    /* Step 4: Quote */
+    .quote { font-size: 24px; font-weight: 800; line-height: 1.45; color: #f8fafc; margin: 14px 0 8px; }
+    .quote-mark { font-family: Georgia, serif; font-size: 46px; color: #facc15; line-height: 0.6; display: block; margin-bottom: 10px; }
+
+    /* Step 5: 4 Reasons */
+    .chip-list { display: grid; gap: 9px; margin-top: 14px; }
+    .flip-item {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .flip-item.revealed {
+      border-color: #facc15;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    /* Step 6: Memory Box */
+    .memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .memory-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .memory-card span { display: block; font-size: 22px; margin-bottom: 6px; }
+
+    /* Step 7: Realistic Balloon + 10s Timer */
+    .instruction-banner {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.18);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: #fde047;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .timer-pill {
+      display: none;
+      margin: 10px auto 0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(236, 72, 153, 0.2);
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      color: #fbcfe8;
+      font-size: 13px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .note-box {
+      margin-top: 12px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.72);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 15.5px;
+      line-height: 1.48;
+      color: #f8fafc;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+    }
+    .counter { margin-top: 10px; font-size: 13px; color: #94a3b8; }
+
+    /* Realistic Glossy Balloon */
+    .real-balloon {
+      position: fixed;
+      left: 50%;
+      bottom: -170px;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 118px;
+      border-radius: 50% 50% 46% 46% / 55% 55% 42% 42%;
+      cursor: pointer;
+      z-index: 20;
+      user-select: none;
+      animation: realFloat 5.2s ease-in-out forwards;
+      box-shadow:
+        inset -16px -20px 28px rgba(0, 0, 0, 0.34),
+        inset 12px 14px 22px rgba(255, 255, 255, 0.32),
+        0 18px 34px rgba(0, 0, 0, 0.45);
+    }
+    .real-balloon::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 19px;
+      width: 22px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.46);
+      transform: rotate(-24deg);
+      filter: blur(1px);
+    }
+    .balloon-knot {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-bottom: 10px solid var(--knot-color, #e11d48);
+    }
+    .balloon-string {
+      position: absolute;
+      bottom: -74px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 66px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.65), rgba(255,255,255,0.12));
+    }
+    .balloon-label {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.95);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+    @keyframes realFloat {
+      0%   { bottom: -170px; transform: translateX(-50%) rotate(-3deg); opacity: 0; }
+      15%  { opacity: 1; }
+      50%  { bottom: 30vh; transform: translateX(calc(-50% + 18px)) rotate(3deg); }
+      85%  { bottom: 48vh; transform: translateX(calc(-50% - 14px)) rotate(-2deg); }
+      100% { bottom: 54vh; transform: translateX(-50%) rotate(1deg); opacity: 1; }
+    }
+
+    /* Step 9: Gift Box */
+    .gift-emoji {
+      font-size: 74px;
+      cursor: pointer;
+      display: inline-block;
+      margin: 14px 0;
+      animation: bounce 1.8s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .burst-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      z-index: 25;
+      pointer-events: none;
+      animation: burstFly 0.65s ease-out forwards;
+    }
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--bx, 40px), var(--by, -40px)) scale(0); opacity: 0; }
+    }
+
+    .popper-spark {
+      position: fixed;
+      width: 11px;
+      height: 16px;
+      border-radius: 3px;
+      z-index: 26;
+      pointer-events: none;
+      animation: popperBlast 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes popperBlast {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--px, 140px), var(--py, -160px)) rotate(520deg) scale(0.4); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 14px;
+      top: -20px;
+      z-index: 8;
+      border-radius: 2px;
+      animation: fall var(--cdur, 3.2s) linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: 0.2; } }
+
+    .from-tag { margin-top: 12px; font-size: 15px; font-weight: 800; color: #fde047; }
+    .wish-result { margin-top: 14px; font-size: 15px; color: #fde047; font-weight: 700; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="step-badge" id="stepBadge">1 / 12</div>
+
+  <!-- Step 1: Welcome -->
+  <section class="screen active" id="step1">
+    <div class="card">
+      <div class="pill">Special Delivery ✨</div>
+      <div class="to-name">To: Kavita Didi 💖</div>
+      <p class="sub">A 12-step New Year surprise awaits. Take a deep breath and tap below. 🎈</p>
+      <button class="btn" onclick="goTo(2)">Open Surprise 🎁</button>
+    </div>
+  </section>
+
+  <!-- Step 2: iPhone Hello Style -->
+  <section class="screen" id="step2">
+    <div class="hello-text">Happy New Year</div>
+    <p class="sub" style="margin-top: 10px;">Aap meri sabse pyari didi ho 💖✨</p>
+    <button class="btn" onclick="goTo(3)">Go Ahead 🚀</button>
+  </section>
+
+  <!-- Step 3: 2026 -> 2027 -->
+  <section class="screen" id="step3">
+    <div class="card">
+      <div class="pill">Goodbye & Hello 🥂</div>
+      <h1>Turning the Page ✨</h1>
+      <div class="year-swap">
+        <span class="year-old">2026</span>
+        <span class="year-arrow">→</span>
+        <span class="year-new">2027</span>
+      </div>
+      <p class="sub">Thank you for making 2026 brighter, calmer, and way more memorable. 🌟</p>
+      <button class="btn" onclick="goTo(4)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- Step 4: Special Line -->
+  <section class="screen" id="step4">
+    <div class="card">
+      <span class="quote-mark">“</span>
+      <p class="quote">You are the best person I met in this year. 🌟💖</p>
+      <button class="btn" onclick="goTo(5)">Continue ✨</button>
+    </div>
+  </section>
+
+  <!-- Step 5: 4 Reasons Tap to Reveal -->
+  <section class="screen" id="step5">
+    <div class="card">
+      <div class="pill">Tap Each Card 💌</div>
+      <h1>4 Reasons You're Amazing</h1>
+      <div class="chip-list">
+        <div class="flip-item" onclick="revealReason(this, '1. You always listen with patience and care. 👂💖')">Tap to reveal Reason #1</div>
+        <div class="flip-item" onclick="revealReason(this, '2. Your advice always turns confusion into clarity. 💡✨')">Tap to reveal Reason #2</div>
+        <div class="flip-item" onclick="revealReason(this, '3. Your smile can instantly fix a bad day. 😊🌈')">Tap to reveal Reason #3</div>
+        <div class="flip-item" onclick="revealReason(this, '4. Aap gusse mein bhi cute lagti ho — bas 2027 mein aap mere se gussa mat hona. 😤🥰🙏')">Tap to reveal Reason #4</div>
+      </div>
+      <button class="btn" onclick="goTo(6)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- Step 6: Memory Capsule -->
+  <section class="screen" id="step6">
+    <div class="card">
+      <div class="pill">Memory Capsule 📸</div>
+      <h1>Best Vibes of the Year</h1>
+      <div class="memory-grid">
+        <div class="memory-card"><span>💬</span>Good Conversations</div>
+        <div class="memory-card"><span>😂</span>Endless Laughs</div>
+        <div class="memory-card"><span>🤝</span>Unconditional Support</div>
+        <div class="memory-card"><span>🌟</span>Proud Moments</div>
+      </div>
+      <button class="btn" onclick="goTo(7)">Start Balloons 🎈</button>
+    </div>
+  </section>
+
+  <!-- Step 7: Single Realistic Balloon + 10s Timer -->
+  <section class="screen" id="step7">
+    <div class="card">
+      <div class="instruction-banner">Touch the balloon 🎈</div>
+      <h1>Pop 5 Balloons</h1>
+      <p class="sub">Pop one balloon, read the note, wait 10s for the next. ⏳</p>
+      <div class="timer-pill" id="timerPill">Next balloon in: 10s ⏳</div>
+      <div class="note-box" id="noteBox">Touch the balloon to read your note. ✨</div>
+      <div class="counter" id="counter">Popped: 0 / 5</div>
+      <button class="btn" id="afterBalloonBtn" style="display:none;" onclick="goTo(8)">Go Ahead ➡️</button>
+    </div>
+  </section>
+
+  <!-- Step 8: Make a Wish -->
+  <section class="screen" id="step8">
+    <div class="card">
+      <div class="pill">2027 Wish 🌠</div>
+      <h1>Pick Your Wish for 2027</h1>
+      <p class="sub">Tap the one you want most this year:</p>
+      <div style="margin-top:14px;">
+        <button class="btn-ghost" onclick="pickWish('Peace & Good Health 🌿💖')">Peace & Good Health</button>
+        <button class="btn-ghost" onclick="pickWish('Big Success & Growth 🏆🚀')">Big Success & Growth</button>
+        <button class="btn-ghost" onclick="pickWish('All of the Above ✨🎉')">All of the Above</button>
+      </div>
+      <div class="wish-result" id="wishResult"></div>
+      <button class="btn" id="wishNextBtn" style="display:none;" onclick="goTo(9)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- Step 9: Virtual Gift Box -->
+  <section class="screen" id="step9">
+    <div class="card">
+      <div class="pill">Tap To Open 🎀</div>
+      <h1>A Small Gift for You</h1>
+      <div class="gift-emoji" id="giftEmoji" onclick="openGift()">🎁</div>
+      <p class="sub" id="giftText">Tap the gift box to unwrap your surprise.</p>
+      <button class="btn" id="giftNextBtn" style="display:none;" onclick="goTo(10)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- Step 10: Promise from Aviral -->
+  <section class="screen" id="step10">
+    <div class="card">
+      <div class="pill">Brother's Promise 🤝</div>
+      <h1>My Promise for 2027</h1>
+      <p class="sub">I promise to keep working hard, make you proud, and always stand by you whenever you need me. 📝🎯💪</p>
+      <button class="btn" onclick="goTo(11)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- Step 11: Final Blessing -->
+  <section class="screen" id="step11">
+    <div class="card">
+      <div class="pill">One Last Thought 🌙</div>
+      <h1>Keep Shining, Didi ✨</h1>
+      <p class="sub">May 2027 be kinder, brighter, and filled with everything your heart has quietly wished for. 🙏💛</p>
+      <button class="btn" onclick="goTo(12)">See Finale 🎆</button>
+    </div>
+  </section>
+
+  <!-- Step 12: Grand Finale -->
+  <section class="screen" id="step12">
+    <div class="card">
+      <div class="pill">Grand Finale 🥂</div>
+      <h2>Happy New Year 2027, Kavita Didi! 🎉</h2>
+      <p class="sub">Here is to a year of smiles, peace, and unforgettable memories. 💖✨</p>
+      <div class="from-tag">From: Aviral 🫶</div>
+      <button class="btn" onclick="replay()">Watch Again 🔄</button>
+    </div>
+  </section>
+
+  <script>
+    const totalSteps = 12;
+    const notes = [
+      "Hamesha guide karne aur mera saath dene ke liye thank you Didi. 🙏💖",
+      "Is saal aapko achhi health, peace aur full success mile. 🌿🏆",
+      "Jo bhi goal aapne set kiya hai, woh zaroor poora ho. 🎯✨",
+      "Aur bhi mast yaadein aur proud moments saath banayenge. 📸😄",
+      "Aap jaisi badi behan milna meri sabse badi blessing hai. 🌟🫶"
+    ];
+    const palette = [
+      { main: "#e11d48", light: "#fb7185" },
+      { main: "#2563eb", light: "#60a5fa" },
+      { main: "#059669", light: "#34d399" },
+      { main: "#d97706", light: "#fbbf24" },
+      { main: "#7c3aed", light: "#a78bfa" }
+    ];
+    const colors = ["#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#a855f7", "#ec4899"];
+
+    let popped = 0;
+    let countdownTimer = null;
+    let activeBalloon = null;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playPopSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.11);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.13);
+    }
+
+    function playChime() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        const start = ctx.currentTime + idx * 0.11;
+        osc.frequency.setValueAtTime(f, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.12, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.48);
+      });
+    }
+
+    function triggerPartyPopperBlast() {
+      const origins = [
+        { x: window.innerWidth * 0.12, y: window.innerHeight * 0.85, dirX: 1 },
+        { x: window.innerWidth * 0.88, y: window.innerHeight * 0.85, dirX: -1 }
+      ];
+      origins.forEach(origin => {
+        for (let i = 0; i < 34; i++) {
+          const s = document.createElement("div");
+          s.className = "popper-spark";
+          s.style.left = origin.x + "px";
+          s.style.top = origin.y + "px";
+          s.style.background = colors[Math.floor(Math.random() * colors.length)];
+          s.style.setProperty("--px", origin.dirX * (70 + Math.random() * 240) + "px");
+          s.style.setProperty("--py", -(140 + Math.random() * 340) + "px");
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1400);
+        }
+      });
+      playChime();
+    }
+
+    function launchConfetti(count = 45) {
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.setProperty("--cdur", (2.4 + Math.random() * 2.2) + "s");
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4800);
+      }
+    }
+
+    function spawnBalloonBurst(x, y, color) {
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement("div");
+        p.className = "burst-piece";
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+        p.style.background = i % 3 === 0 ? "#fde047" : color;
+        const angle = (Math.PI * 2 * i) / 14;
+        const dist = 42 + Math.random() * 40;
+        p.style.setProperty("--bx", Math.cos(angle) * dist + "px");
+        p.style.setProperty("--by", Math.sin(angle) * dist + "px");
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 700);
+      }
+    }
+
+    function clearBalloonStage() {
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      if (activeBalloon) { activeBalloon.remove(); activeBalloon = null; }
+      document.getElementById("timerPill").style.display = "none";
+    }
+
+    function spawnSingleBalloon() {
+      if (popped >= notes.length || activeBalloon) return;
+      const theme = palette[popped % palette.length];
+      const b = document.createElement("div");
+      b.className = "real-balloon";
+      b.style.background = `radial-gradient(circle at 30% 25%, ${theme.light}, ${theme.main} 68%, #111827 125%)`;
+      b.style.setProperty("--knot-color", theme.main);
+      b.innerHTML = `<div class="balloon-label">POP</div><div class="balloon-knot"></div><div class="balloon-string"></div>`;
+
+      b.addEventListener("pointerdown", () => {
+        if (b.dataset.popped) return;
+        b.dataset.popped = "1";
+        const rect = b.getBoundingClientRect();
+        spawnBalloonBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, theme.light);
+        playPopSound();
+        b.remove();
+        activeBalloon = null;
+
+        const msg = notes[popped];
+        popped++;
+        document.getElementById("noteBox").textContent = msg;
+        document.getElementById("counter").textContent = `Popped: ${popped} / ${notes.length}`;
+
+        if (popped >= notes.length) {
+          document.getElementById("timerPill").style.display = "none";
+          document.getElementById("afterBalloonBtn").style.display = "inline-block";
+          launchConfetti(40);
+          triggerPartyPopperBlast();
+          return;
+        }
+
+        let left = 10;
+        const pill = document.getElementById("timerPill");
+        pill.style.display = "block";
+        pill.textContent = `Next balloon in: ${left}s ⏳`;
+
+        countdownTimer = setInterval(() => {
+          left--;
+          if (left > 0) {
+            pill.textContent = `Next balloon in: ${left}s ⏳`;
+          } else {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+            pill.style.display = "none";
+            spawnSingleBalloon();
+          }
+        }, 1000);
+      });
+
+      document.body.appendChild(b);
+      activeBalloon = b;
+    }
+
+    function goTo(step) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById("step" + step).classList.add("active");
+      document.getElementById("progressBar").style.width = ((step / totalSteps) * 100) + "%";
+      document.getElementById("stepBadge").textContent = `${step} / ${totalSteps}`;
+
+      if (step === 2) {
+        setTimeout(triggerPartyPopperBlast, 950);
+      }
+      if (step === 7) {
+        spawnSingleBalloon();
+      } else {
+        clearBalloonStage();
+      }
+      if (step === 12) {
+        launchConfetti(70);
+        triggerPartyPopperBlast();
+      }
+    }
+
+    function revealReason(el, text) {
+      el.classList.add("revealed");
+      el.textContent = text;
+      playPopSound();
+    }
+
+    function pickWish(choice) {
+      document.getElementById("wishResult").textContent = `Locked in: ${choice} — wishing it comes true in 2027!`;
+      document.getElementById("wishNextBtn").style.display = "inline-block";
+      playChime();
+    }
+
+    function openGift() {
+      document.getElementById("giftEmoji").textContent = "💐";
+      document.getElementById("giftText").textContent = "Here is a bouquet of smiles, good luck, and endless happiness for you in 2027! ✨";
+      document.getElementById("giftNextBtn").style.display = "inline-block";
+      triggerPartyPopperBlast();
+    }
+
+    function replay() {
+      popped = 0;
+      clearBalloonStage();
+      document.getElementById("noteBox").textContent = "Touch the balloon to read your note. ✨";
+      document.getElementById("counter").textContent = "Popped: 0 / 5";
+      document.getElementById("afterBalloonBtn").style.display = "none";
+      document.getElementById("wishResult").textContent = "";
+      document.getElementById("wishNextBtn").style.display = "none";
+      document.getElementById("giftEmoji").textContent = "🎁";
+      document.getElementById("giftText").textContent = "Tap the gift box to unwrap your surprise.";
+      document.getElementById("giftNextBtn").style.display = "none";
+      goTo(1);
+    }
+  </script>
+</body>
+</html>
